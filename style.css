@@ -1,0 +1,68 @@
+/* La Maison des Agents — page d'accueil (charte Genysia Technologies : Playfair Display 400 + Inter, encre #17202C,
+   cyan #4BBECE en accent seulement, jamais en texte sur fond clair). Polices hébergées avec la page. */
+
+@font-face { font-family: "Playfair Display"; src: url("polices/PlayfairDisplay-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("polices/Inter-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --encre: #17202C; --cyan: #4BBECE; --ardoise: #293E4D; --texte: #686781; --appuye: #33334E;
+  --fond: #FFFFFF; --fond-bleu: #F2F5FF; --filet: #E4E4ED; --carte: #FFFFFF;
+  --titre: "Playfair Display", Georgia, "Times New Roman", serif;
+  --corps: "Inter", Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fond: #17202C; --fond-bleu: #1D2836; --filet: #2E3B4C; --carte: #1D2836; --texte: #B7BFCC; --appuye: #E6EAF0; --encre: #FFFFFF; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 300 15px/1.7 var(--corps); }
+a { color: var(--encre); }
+code { font: 400 .92em/1 ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--appuye); white-space: nowrap; }
+h1, h2 { font-family: var(--titre); font-weight: 400; color: var(--encre); margin: 0 0 .5em; }
+h1 { font-size: 46px; line-height: 62px; }
+h2 { font-size: 22px; line-height: 32px; }
+.conteneur { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.etroit { max-width: 760px; }
+
+.bandeau { border-bottom: 1px solid var(--filet); }
+.bandeau-int { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; flex-wrap: wrap; }
+.marque { font: 400 22px/1 var(--titre); color: var(--encre); text-decoration: none; }
+.groupe { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texte); font-size: 12px; letter-spacing: 1px; }
+.groupe img { height: 32px; width: auto; }
+.logo-sombre { display: none; }
+@media (prefers-color-scheme: dark) { .logo-clair { display: none; } .logo-sombre { display: inline; } }
+
+.ouverture { padding: 96px 0 88px; }
+.ouverture h1 { max-width: 720px; }
+.intro { font-size: 18px; line-height: 30px; max-width: 640px; margin: 0 0 32px; color: var(--appuye); }
+.bouton { display: inline-block; background: var(--encre); color: var(--fond); text-decoration: none; font: 400 12px/1 var(--corps);
+  text-transform: uppercase; letter-spacing: 3px; padding: 16px 24px; border-radius: 5px; }
+.bouton:focus-visible, a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+.points { background: var(--fond-bleu); padding: 72px 0; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grille article { background: var(--carte); border: 1px solid var(--filet); border-radius: 10px; padding: 28px; box-shadow: 0 10px 30px rgba(23,32,44,.06); }
+.grille article h2 { font-size: 20px; line-height: 30px; }
+.grille article h2::before { content: ""; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); margin-bottom: 16px; }
+.grille p { margin: 0; }
+
+.domaine, .abus { padding: 72px 0 0; }
+.abus { padding-bottom: 80px; }
+.abus .adresse { font: 400 20px/1.4 var(--corps); margin: 24px 0; }
+.abus .adresse a { color: var(--encre); text-underline-offset: 4px; }
+.abus .en { border-top: 1px solid var(--filet); padding-top: 20px; margin-top: 28px; font-size: 14px; }
+
+.pied { border-top: 1px solid var(--filet); background: var(--fond-bleu); padding: 48px 0 40px; font-size: 13px; line-height: 1.7; }
+.pied h2 { font-size: 18px; line-height: 28px; }
+.colonnes { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+.colonnes p { margin: 0; }
+.colonnes strong { font-weight: 500; color: var(--appuye); }
+.signature { margin: 32px 0 0; color: var(--appuye); }
+
+@media (max-width: 820px) {
+  h1 { font-size: 32px; line-height: 42px; }
+  .ouverture { padding: 56px 0 56px; }
+  .grille, .colonnes { grid-template-columns: 1fr; }
+  code { white-space: normal; }
+}
